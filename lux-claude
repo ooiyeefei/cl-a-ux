@@ -1,0 +1,58 @@
+#!/bin/bash
+#
+# CL-a-ux - AI Orchestrating AI for Daily Coding
+#
+# Automates Claude Code with any prompt or slash command using Lux computer-use agent.
+#
+# Usage:
+#   lux-claude <project_path> "<prompt>"
+#
+# Examples:
+#   # Excalidraw diagram
+#   lux-claude ~/code/my-app "Create an excalidraw diagram with skill ccc-skills excalidraw"
+#
+#   # Streak challenge commands
+#   lux-claude ~/code/my-app "/streak-new"
+#   lux-claude ~/code/my-app "/streak"
+#   lux-claude ~/code/my-app "/streak-stats"
+#
+#   # Code tasks
+#   lux-claude ~/code/my-app "Review this codebase"
+#   lux-claude ~/code/my-app "Write unit tests"
+#
+#   # Use Thinker mode for complex tasks
+#   lux-claude ~/code/my-app "Refactor authentication" --mode thinker
+#
+# Installation:
+#   1. chmod +x lux-claude
+#   2. Add to PATH or create alias: alias lux-claude='/path/to/this/script'
+#
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# Check if OAGI_API_KEY is set
+if [ -z "$OAGI_API_KEY" ]; then
+    echo "ERROR: OAGI_API_KEY not set"
+    echo "Get your key from: https://developer.agiopen.org"
+    echo "Then: export OAGI_API_KEY=sk-..."
+    exit 1
+fi
+
+# Check for required arguments
+if [ -z "$1" ] || [ -z "$2" ]; then
+    echo "Usage: lux-claude <project_path> \"<prompt>\""
+    echo ""
+    echo "Examples:"
+    echo "  lux-claude ~/code/my-app \"Create an excalidraw diagram with skill ccc-skills excalidraw\""
+    echo "  lux-claude ~/code/my-app \"/streak-new\""
+    echo "  lux-claude ~/code/my-app \"/streak-stats\""
+    echo "  lux-claude ~/code/my-app \"Review this codebase\""
+    echo ""
+    echo "Options:"
+    echo "  --mode tasker|thinker  Agent mode (default: tasker)"
+    echo "  --quiet, -q            Reduce output"
+    exit 1
+fi
+
+# Run the Python script with all arguments
+python3 "$SCRIPT_DIR/lux_claude.py" "$@"
